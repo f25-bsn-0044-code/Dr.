@@ -451,7 +451,6 @@
 
   applyPalette("rose");
 
-  // Dec 11, 2026 00:00:00 local time (5-min countdown starts automatically at Dec 10, 2026 23:55:00)
   var targetMidnight = new Date(2026, 11, 11, 0, 0, 0).getTime();
   var fiveMinStart = targetMidnight - (5 * 60 * 1000);
   var isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
@@ -484,7 +483,6 @@
     var diffToMidnight = targetMidnight - now;
 
     if (now >= fiveMinStart) {
-      // Inside the exact 5-minute window (11:55 PM to 12:00 AM on Dec 10): show MM : SS
       var totalSecs = Math.ceil(diffToMidnight / 1000);
       if (totalSecs > 300) totalSecs = 300;
       var mins = Math.floor(totalSecs / 60);
@@ -495,7 +493,6 @@
       document.getElementById("m-val").innerText = String(mins).padStart(2, "0");
       document.getElementById("s-val").innerText = String(secs).padStart(2, "0");
     } else {
-      // Before 11:55 PM on Dec 10: locked until 11:55 PM 5-minute countdown begins
       var hrs = Math.floor(diffToMidnight / (1000 * 60 * 60));
       var minsBefore = Math.floor((diffToMidnight / (1000 * 60)) % 60);
       document.getElementById("cd-heading").innerText = "Unlocks at 12:00 AM (5-Min Timer at 11:55 PM)";
