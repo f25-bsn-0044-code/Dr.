@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy Birthday Sadia — Dec 11 🎂💖</title>
+  <title>Happy Birthday Sadia — Live Test 🎂💖</title>
   <style>
     * {
       box-sizing: border-box;
@@ -208,11 +208,17 @@
 
     .balloons-wrap {
       margin: 14px 0;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .balloon-btn {
       font-size: 46px;
-      margin: 6px;
+      background: transparent;
+      border: none;
+      padding: 4px;
       display: inline-block;
       cursor: pointer;
       animation: swayAnim 2.2s ease-in-out infinite;
@@ -234,7 +240,7 @@
       font-size: 21px;
       font-weight: bold;
       color: var(--primary);
-      min-height: 30px;
+      min-height: 32px;
       margin: 10px 0 14px;
     }
 
@@ -242,27 +248,19 @@
       background: #ffffff;
       border: 2px solid var(--soft);
       border-radius: 20px;
-      padding: 20px 16px;
-      margin: 12px 0 14px;
+      padding: 22px 16px;
+      margin: 14px 0 16px;
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
-      min-height: 135px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       animation: fadeSlide 0.35s ease;
     }
 
-    .wish-title {
-      font-size: 15px;
-      font-weight: bold;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
     .wish-quote {
-      font-size: 14px;
+      font-size: 15px;
       color: #3a232b;
-      line-height: 1.55;
+      line-height: 1.6;
       font-style: italic;
     }
 
@@ -321,27 +319,27 @@
       <button type="button" class="theme-pill" data-theme="berry">🍓 Berry</button>
     </div>
 
-    <!-- SCREEN 1: COUNTDOWN & LOCK -->
+    <!-- SCREEN 1: 5-MINUTE COUNTDOWN (1:55 AM to 2:00 AM) -->
     <div class="screen active" id="sc-1">
-      <div class="badge" id="top-badge">🔒 Special Surprise for Sadia</div>
+      <div class="badge" id="top-badge">🔒 Live Test — Unlocks at 2:00 AM</div>
       <div class="hero-cake" id="hero-icon">🎁</div>
       <h1 id="main-heading">Almost Time, Sadia!</h1>
-      <p class="lead" id="main-sub">Your birthday surprise unlocks at 12:00 AM on December 11. The final 5-minute countdown starts at 11:55 PM on December 10!</p>
+      <p class="lead" id="main-sub">5-minute countdown starts at 1:55 AM and unlocks at 2:00 AM.</p>
 
-      <div class="cd-label" id="cd-heading">Time Left Until 11 December (12:00 AM)</div>
+      <div class="cd-label" id="cd-heading">Countdown to 2:00 AM</div>
       <div class="cd-grid-2">
         <div class="cd-cell"><div class="cd-val" id="m-val">05</div><div class="cd-unit" id="u-left">Minutes</div></div>
         <div class="cd-cell"><div class="cd-val" id="s-val">00</div><div class="cd-unit" id="u-right">Seconds</div></div>
       </div>
 
       <div class="lock-notice" id="lock-box">
-        <strong>Locked Until 11 December ⏳✨</strong><br />
-        The 5-minute live countdown starts automatically at <strong>11:55 PM on Dec 10</strong>, and the surprise opens at <strong>12:00 AM on Dec 11</strong>.
+        <strong>Locked Until 2:00 AM ⏳✨</strong><br />
+        5-minute countdown runs from <strong>1:55 AM</strong> to <strong>2:00 AM</strong>.
       </div>
 
       <div class="hidden" id="unlocked-actions">
-        <button type="button" class="btn-primary" onclick="openScreen('sc-2')">Open Birthday Surprise 🎈</button>
-        <button type="button" class="btn-outline" onclick="burstConfetti(90)">Celebrate 🎉</button>
+        <button type="button" class="btn-primary" id="btn-open-surprise">Open Birthday Surprise 🎈</button>
+        <button type="button" class="btn-outline" id="btn-celebrate">Celebrate 🎉</button>
       </div>
     </div>
 
@@ -349,33 +347,31 @@
     <div class="screen" id="sc-2">
       <div class="badge">🎈 Interactive Surprise</div>
       <h2>Tap All 4 Balloons, Sadia!</h2>
-      <p class="lead">Pop each balloon to reveal a special message word by word.</p>
+      <p class="lead">Tap each balloon to reveal your special birthday words.</p>
 
-      <div class="balloons-wrap">
-        <span class="balloon-btn" onclick="popBalloon(this, 'You')">🎈</span>
-        <span class="balloon-btn" onclick="popBalloon(this, 'Are')">🎈</span>
-        <span class="balloon-btn" onclick="popBalloon(this, 'So')">🎈</span>
-        <span class="balloon-btn" onclick="popBalloon(this, 'Special! 💖')">🎈</span>
+      <div class="balloons-wrap" id="balloons-wrap">
+        <button type="button" class="balloon-btn" data-word="You">🎈</button>
+        <button type="button" class="balloon-btn" data-word="Are">🎈</button>
+        <button type="button" class="balloon-btn" data-word="So">🎈</button>
+        <button type="button" class="balloon-btn" data-word="Special! 💖">🎈</button>
       </div>
 
       <div class="secret-phrase" id="phrase-out"></div>
 
-      <button type="button" class="btn-primary" onclick="openScreen('sc-3')">English Wishes 💌</button>
-      <button type="button" class="btn-outline" onclick="openScreen('sc-1')">Back</button>
+      <button type="button" class="btn-primary" id="btn-to-wishes">Sweet Wishes 💌</button>
+      <button type="button" class="btn-outline" id="btn-back-1">Back</button>
     </div>
 
-    <!-- SCREEN 3: ENGLISH WISHES -->
+    <!-- SCREEN 3: SINGLE SWEET WISH -->
     <div class="screen" id="sc-3">
-      <div class="badge">💐 Birthday Wishes</div>
+      <div class="badge">💐 Birthday Wish</div>
       <h2>Sweet Wishes For Sadia</h2>
 
-      <div class="wish-box" id="wish-box">
-        <div class="wish-title" id="wish-title">Wish 1 of 4 — Radiant Joy</div>
-        <div class="wish-quote" id="wish-quote">"Happy Birthday, Sadia! May your day be filled with warmth, laughter, and every happiness your heart quietly hopes for."</div>
+      <div class="wish-box">
+        <p class="wish-quote">"Happy Birthday, Sadia! May your day be filled with warmth, genuine smiles, peace of mind, and every happiness your heart quietly wishes for."</p>
       </div>
 
-      <button type="button" class="btn-outline" onclick="nextWish()">Next Wish 🔄</button>
-      <button type="button" class="btn-primary" onclick="openScreen('sc-4')">Final Note 💖</button>
+      <button type="button" class="btn-primary" id="btn-to-final">Final Note 💖</button>
     </div>
 
     <!-- SCREEN 4: FINAL BIRTHDAY LETTER -->
@@ -390,7 +386,7 @@
         <p style="margin-top:10px; font-weight:bold; color:var(--primary);">Wishing you a truly magical birthday and an extraordinary year ahead! ✨🎂</p>
       </div>
 
-      <button type="button" class="btn-primary" onclick="replaySurprise()">Replay From Start 🔄</button>
+      <button type="button" class="btn-primary" id="btn-replay">Replay From Start 🔄</button>
     </div>
   </div>
 
@@ -451,19 +447,20 @@
 
   applyPalette("rose");
 
-  var targetMidnight = new Date(2026, 11, 11, 0, 0, 0).getTime();
-  var fiveMinStart = targetMidnight - (5 * 60 * 1000);
+  // Dec 9, 2026: 5-minute countdown starts at 1:55:00 AM and finishes at 2:00:00 AM
+  var targetTime = new Date(2026, 11, 9, 2, 0, 0).getTime();
+  var fiveMinStart = new Date(2026, 11, 9, 1, 55, 0).getTime();
   var isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
   var isUnlocked = false;
 
   function unlockCelebration(celebrateNow) {
     if (isUnlocked) return;
     isUnlocked = true;
-    document.getElementById("top-badge").innerText = "✨ 11 December — Sadia's Day ✨";
+    document.getElementById("top-badge").innerText = "✨ Unlocked at 2:00 AM! ✨";
     document.getElementById("hero-icon").innerText = "🎂";
     document.getElementById("main-heading").innerText = "Happy Birthday, Sadia!";
-    document.getElementById("main-sub").innerText = "It's 12:00 AM on December 11! Tap below to open your animated birthday surprise.";
-    document.getElementById("cd-heading").innerText = "11 December Has Arrived! 🎉";
+    document.getElementById("main-sub").innerText = "2:00 AM reached! Tap below to open your birthday surprise.";
+    document.getElementById("cd-heading").innerText = "Unlocked! 🎉";
     document.getElementById("u-left").innerText = "Minutes";
     document.getElementById("u-right").innerText = "Seconds";
     document.getElementById("m-val").innerText = "00";
@@ -475,27 +472,27 @@
 
   function tickCountdown() {
     var now = Date.now();
-    if (now >= targetMidnight || isPreview) {
+    if (now >= targetTime || isPreview) {
       unlockCelebration(true);
       return;
     }
 
-    var diffToMidnight = targetMidnight - now;
+    var diff = targetTime - now;
 
     if (now >= fiveMinStart) {
-      var totalSecs = Math.ceil(diffToMidnight / 1000);
+      var totalSecs = Math.ceil(diff / 1000);
       if (totalSecs > 300) totalSecs = 300;
       var mins = Math.floor(totalSecs / 60);
       var secs = totalSecs % 60;
-      document.getElementById("cd-heading").innerText = "5-Minute Countdown to 11 December ✨";
+      document.getElementById("cd-heading").innerText = "5-Minute Countdown to 2:00 AM ✨";
       document.getElementById("u-left").innerText = "Minutes";
       document.getElementById("u-right").innerText = "Seconds";
       document.getElementById("m-val").innerText = String(mins).padStart(2, "0");
       document.getElementById("s-val").innerText = String(secs).padStart(2, "0");
     } else {
-      var hrs = Math.floor(diffToMidnight / (1000 * 60 * 60));
-      var minsBefore = Math.floor((diffToMidnight / (1000 * 60)) % 60);
-      document.getElementById("cd-heading").innerText = "Unlocks at 12:00 AM (5-Min Timer at 11:55 PM)";
+      var hrs = Math.floor(diff / (1000 * 60 * 60));
+      var minsBefore = Math.floor((diff / (1000 * 60)) % 60);
+      document.getElementById("cd-heading").innerText = "5-Min Countdown Starts at 1:55 AM";
       document.getElementById("u-left").innerText = "Hours";
       document.getElementById("u-right").innerText = "Minutes";
       document.getElementById("m-val").innerText = String(hrs).padStart(2, "0");
@@ -509,54 +506,51 @@
   function openScreen(id) {
     if (!isUnlocked && id !== "sc-1") return;
     document.querySelectorAll(".screen").forEach(function(sc) { sc.classList.remove("active"); });
-    document.getElementById(id).classList.add("active");
+    var target = document.getElementById(id);
+    if (target) target.classList.add("active");
     if (id === "sc-4") burstConfetti(110);
   }
 
-  var poppedWords = [];
-  function popBalloon(el, word) {
-    if (el.classList.contains("popped")) return;
-    el.classList.add("popped");
-    poppedWords.push(word);
-    document.getElementById("phrase-out").innerText = poppedWords.join(" ");
-    burstConfetti(25);
-  }
-
-  var wishes = [
-    {
-      title: "Wish 1 of 4 — Radiant Joy",
-      quote: "\"Happy Birthday, Sadia! May your day be filled with warmth, laughter, and every happiness your heart quietly hopes for.\""
-    },
-    {
-      title: "Wish 2 of 4 — Endless Blessings",
-      quote: "\"Wishing you good health, peace of mind, and countless blessings today and on every single day of the year ahead.\""
-    },
-    {
-      title: "Wish 3 of 4 — Brightest Dreams",
-      quote: "\"May all your dreams bloom beautifully, Sadia, and may every step you take lead you closer to what makes you truly proud.\""
-    },
-    {
-      title: "Wish 4 of 4 — Pure Smiles",
-      quote: "\"Here is to another year of genuine smiles, unforgettable memories, and lovely surprises. Happy Birthday, Sadia!\""
-    }
-  ];
-  var wishIdx = 0;
-
-  function nextWish() {
-    wishIdx = (wishIdx + 1) % wishes.length;
-    document.getElementById("wish-title").innerText = wishes[wishIdx].title;
-    document.getElementById("wish-quote").innerText = wishes[wishIdx].quote;
-  }
-
-  function replaySurprise() {
-    poppedWords = [];
-    document.getElementById("phrase-out").innerText = "";
-    document.querySelectorAll(".balloon-btn").forEach(function(b) { b.classList.remove("popped"); });
-    wishIdx = 0;
-    document.getElementById("wish-title").innerText = wishes[0].title;
-    document.getElementById("wish-quote").innerText = wishes[0].quote;
+  document.getElementById("btn-open-surprise").addEventListener("click", function() {
+    openScreen("sc-2");
+  });
+  document.getElementById("btn-celebrate").addEventListener("click", function() {
+    burstConfetti(90);
+  });
+  document.getElementById("btn-to-wishes").addEventListener("click", function() {
+    openScreen("sc-3");
+  });
+  document.getElementById("btn-back-1").addEventListener("click", function() {
     openScreen("sc-1");
-  }
+  });
+  document.getElementById("btn-to-final").addEventListener("click", function() {
+    openScreen("sc-4");
+  });
+
+  var poppedWords = [];
+  var phraseEl = document.getElementById("phrase-out");
+
+  document.querySelectorAll(".balloon-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      if (btn.classList.contains("popped")) return;
+      btn.classList.add("popped");
+      var word = btn.getAttribute("data-word") || "";
+      if (word) {
+        poppedWords.push(word);
+        phraseEl.textContent = poppedWords.join(" ");
+      }
+      burstConfetti(25);
+    });
+  });
+
+  document.getElementById("btn-replay").addEventListener("click", function() {
+    poppedWords = [];
+    phraseEl.textContent = "";
+    document.querySelectorAll(".balloon-btn").forEach(function(b) {
+      b.classList.remove("popped");
+    });
+    openScreen("sc-1");
+  });
 
   var canvas = document.getElementById("confetti");
   var ctx = canvas.getContext("2d");
