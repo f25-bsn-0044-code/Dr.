@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy Birthday Sadia — Live Test 🎂💖</title>
+  <title>Happy Birthday Sadia — Dec 11 🎂💖</title>
   <style>
     * {
       box-sizing: border-box;
@@ -319,22 +319,22 @@
       <button type="button" class="theme-pill" data-theme="berry">🍓 Berry</button>
     </div>
 
-    <!-- SCREEN 1: 5-MINUTE COUNTDOWN (1:55 AM to 2:00 AM) -->
+    <!-- SCREEN 1: COUNTDOWN & LOCK -->
     <div class="screen active" id="sc-1">
-      <div class="badge" id="top-badge">🔒 Live Test — Unlocks at 2:00 AM</div>
+      <div class="badge" id="top-badge">🔒 Special Surprise for Sadia</div>
       <div class="hero-cake" id="hero-icon">🎁</div>
       <h1 id="main-heading">Almost Time, Sadia!</h1>
-      <p class="lead" id="main-sub">5-minute countdown starts at 1:55 AM and unlocks at 2:00 AM.</p>
+      <p class="lead" id="main-sub">Your birthday surprise unlocks at 12:00 AM on December 11. The final 5-minute countdown starts at 11:55 PM on December 10!</p>
 
-      <div class="cd-label" id="cd-heading">Countdown to 2:00 AM</div>
+      <div class="cd-label" id="cd-heading">Time Left Until 11 December (12:00 AM)</div>
       <div class="cd-grid-2">
         <div class="cd-cell"><div class="cd-val" id="m-val">05</div><div class="cd-unit" id="u-left">Minutes</div></div>
         <div class="cd-cell"><div class="cd-val" id="s-val">00</div><div class="cd-unit" id="u-right">Seconds</div></div>
       </div>
 
       <div class="lock-notice" id="lock-box">
-        <strong>Locked Until 2:00 AM ⏳✨</strong><br />
-        5-minute countdown runs from <strong>1:55 AM</strong> to <strong>2:00 AM</strong>.
+        <strong>Locked Until 11 December ⏳✨</strong><br />
+        The 5-minute live countdown starts automatically at <strong>11:55 PM on Dec 10</strong>, and the surprise opens at <strong>12:00 AM on Dec 11</strong>.
       </div>
 
       <div class="hidden" id="unlocked-actions">
@@ -447,20 +447,20 @@
 
   applyPalette("rose");
 
-  // Dec 9, 2026: 5-minute countdown starts at 1:55:00 AM and finishes at 2:00:00 AM
-  var targetTime = new Date(2026, 11, 9, 2, 0, 0).getTime();
-  var fiveMinStart = new Date(2026, 11, 9, 1, 55, 0).getTime();
+  // Dec 11, 2026 00:00:00 local time (5-min countdown starts automatically at Dec 10, 2026 23:55:00)
+  var targetMidnight = new Date(2026, 11, 11, 0, 0, 0).getTime();
+  var fiveMinStart = targetMidnight - (5 * 60 * 1000);
   var isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
   var isUnlocked = false;
 
   function unlockCelebration(celebrateNow) {
     if (isUnlocked) return;
     isUnlocked = true;
-    document.getElementById("top-badge").innerText = "✨ Unlocked at 2:00 AM! ✨";
+    document.getElementById("top-badge").innerText = "✨ 11 December — Sadia's Day ✨";
     document.getElementById("hero-icon").innerText = "🎂";
     document.getElementById("main-heading").innerText = "Happy Birthday, Sadia!";
-    document.getElementById("main-sub").innerText = "2:00 AM reached! Tap below to open your birthday surprise.";
-    document.getElementById("cd-heading").innerText = "Unlocked! 🎉";
+    document.getElementById("main-sub").innerText = "It's 12:00 AM on December 11! Tap below to open your animated birthday surprise.";
+    document.getElementById("cd-heading").innerText = "11 December Has Arrived! 🎉";
     document.getElementById("u-left").innerText = "Minutes";
     document.getElementById("u-right").innerText = "Seconds";
     document.getElementById("m-val").innerText = "00";
@@ -472,27 +472,27 @@
 
   function tickCountdown() {
     var now = Date.now();
-    if (now >= targetTime || isPreview) {
+    if (now >= targetMidnight || isPreview) {
       unlockCelebration(true);
       return;
     }
 
-    var diff = targetTime - now;
+    var diffToMidnight = targetMidnight - now;
 
     if (now >= fiveMinStart) {
-      var totalSecs = Math.ceil(diff / 1000);
+      var totalSecs = Math.ceil(diffToMidnight / 1000);
       if (totalSecs > 300) totalSecs = 300;
       var mins = Math.floor(totalSecs / 60);
       var secs = totalSecs % 60;
-      document.getElementById("cd-heading").innerText = "5-Minute Countdown to 2:00 AM ✨";
+      document.getElementById("cd-heading").innerText = "5-Minute Countdown to 11 December ✨";
       document.getElementById("u-left").innerText = "Minutes";
       document.getElementById("u-right").innerText = "Seconds";
       document.getElementById("m-val").innerText = String(mins).padStart(2, "0");
       document.getElementById("s-val").innerText = String(secs).padStart(2, "0");
     } else {
-      var hrs = Math.floor(diff / (1000 * 60 * 60));
-      var minsBefore = Math.floor((diff / (1000 * 60)) % 60);
-      document.getElementById("cd-heading").innerText = "5-Min Countdown Starts at 1:55 AM";
+      var hrs = Math.floor(diffToMidnight / (1000 * 60 * 60));
+      var minsBefore = Math.floor((diffToMidnight / (1000 * 60)) % 60);
+      document.getElementById("cd-heading").innerText = "Unlocks at 12:00 AM (5-Min Timer at 11:55 PM)";
       document.getElementById("u-left").innerText = "Hours";
       document.getElementById("u-right").innerText = "Minutes";
       document.getElementById("m-val").innerText = String(hrs).padStart(2, "0");
