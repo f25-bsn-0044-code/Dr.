@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sadia</title>
+<style>
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+.box {
+width: 90%;
+max-width: 380px;
+background: #fff5f7;
+border-radius: 24px;
+padding: 28px 20px;
+text-align: center;
+box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+}
+.step { display: none; }
+.step.active { display: block; }
+h1 { color: #d6336c; font-size: 32px; margin: 10px 0; }
+h2 { color: #a61e4d; font-size: 22px; margin: 10px 0; }
+p { color: #5c3d46; font-size: 16px; line-height: 1.5; }
+.emoji { font-size: 64px; margin: 14px 0; }
+button {
+background: #d6336c;
+color: #fff;
+border: none;
+padding: 12px 26px;
+font-size: 16px;
+border-radius: 30px;
+margin-top: 14px;
+cursor: pointer;
+}
+.balloon {
+font-size: 48px;
+margin: 8px;
+cursor: pointer;
+display: inline-block;
+}
+.card {
+background: #fff;
+border-radius: 16px;
+padding: 18px;
+margin: 14px 0;
+border: 2px solid #ffc2d4;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<!-- Page 1 -->
+<div class="step active" id="p1">
+<div class="emoji">🎂</div>
+<h1>Happy Birthday, Sadia!</h1>
+<p>Aaj ka din bohat khaas hai. Tumhare liye chhota sa surprise hai.</p>
+<button onclick="showStep('p2')">Next 🎁</button>
+</div>
+
+<!-- Page 2: Balloons -->
+<div class="step" id="p2">
+<h2>Pop The Balloons!</h2>
+<p>Balloons par tap karo:</p>
+<div>
+<span class="balloon" onclick="popOne(this, 'You')">🎈</span>
+<span class="balloon" onclick="popOne(this, 'Are')">🎈</span>
+<span class="balloon" onclick="popOne(this, 'So')">🎈</span>
+<span class="balloon" onclick="popOne(this, 'Special! 💖')">🎈</span>
+</div>
+<p id="poppedWords" style="font-weight:bold; color:#d6336c; font-size:20px;"></p>
+<button onclick="showStep('p3')">Next ✨</button>
+</div>
+
+<!-- Page 3: Wish Card -->
+<div class="step" id="p3">
+<div class="emoji">💐</div>
+<h2>For You, Sadia</h2>
+<div class="card">
+<p id="cardText">Allah tumhein hamesha khush rakhe aur har khushi de.</p>
+</div>
+<button onclick="changeCard()">Change Note 🔄</button>
+<button onclick="showStep('p4')">Next 💌</button>
+</div>
+
+<!-- Page 4: Final -->
+<div class="step" id="p4">
+<div class="emoji">🥳💖</div>
+<h1>Happy Birthday Sadia!</h1>
+<p>Stay happy, healthy, and smiling always!</p>
+<button onclick="showStep('p1')">Start Again</button>
+</div>
+</div>
+
+<script>
+var notes = [
+"Allah tumhein hamesha khush rakhe aur har khushi de.",
+"Tumhari muskurahat sab se pyaari hai, hamesha aise hi muskurao.",
+"Naya saal tumhare liye bohat saari kamyabiyan aur sukoon laaye."
+ ];
+var noteIdx = 0;
+var words = [];
+
+function showStep(id) {
+var all = document.querySelectorAll(".step");
+for (var i = 0; i < all.length; i++) {
+all[i].classList.remove("active");
+}
+document.getElementById(id).classList.add("active");
+}
+
+function popOne(el, word) {
+if (el.style.visibility === "hidden") return;
+el.style.visibility = "hidden";
+words.push(word);
+document.getElementById("poppedWords").innerText = words.join(" ");
+}
+
+function changeCard() {
+noteIdx = (noteIdx + 1) % notes.length;
+document.getElementById("cardText").innerText = notes[noteIdx];
+}
+</script>
+
+</body>
+</html>
