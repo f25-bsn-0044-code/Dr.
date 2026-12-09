@@ -490,7 +490,7 @@
       <button type="button" class="music-btn" id="btn-music">🎵 Music: On</button>
     </div>
 
-    <!-- SCREEN 1: 2-MIN COUNTDOWN (DEC 9, 2026: 08:53 AM -> 08:55 AM) -->
+    <!-- SCREEN 1: DEC 10 NIGHT 11:55 PM -> DEC 11 MIDNIGHT 12:00 AM -->
     <div class="screen active" id="sc-1">
       <div class="badge" id="top-badge">🔒 Special Surprise for Sadia</div>
 
@@ -504,17 +504,17 @@
       </div>
 
       <h1 id="main-heading">Almost Time, Sadia!</h1>
-      <p class="lead" id="main-sub">2-minute countdown starts at 8:53 AM and unlocks at 8:55 AM on Dec 9, 2026.</p>
+      <p class="lead" id="main-sub">Countdown starts at 11:55 PM on Dec 10 and unlocks at 12:00 AM on Dec 11.</p>
 
-      <div class="cd-label" id="cd-heading">2-Minute Countdown to 8:55 AM</div>
+      <div class="cd-label" id="cd-heading">Countdown to 11 December (12:00 AM)</div>
       <div class="cd-grid-2">
-        <div class="cd-cell"><div class="cd-val" id="m-val">02</div><div class="cd-unit" id="u-left">Minutes</div></div>
+        <div class="cd-cell"><div class="cd-val" id="m-val">05</div><div class="cd-unit" id="u-left">Minutes</div></div>
         <div class="cd-cell"><div class="cd-val" id="s-val">00</div><div class="cd-unit" id="u-right">Seconds</div></div>
       </div>
 
       <div class="lock-notice" id="lock-box">
-        <strong>Locked Until 8:55 AM ⏳✨</strong><br />
-        Countdown starts at <strong>8:53 AM</strong> &amp; unlocks at <strong>8:55 AM</strong> (Dec 9, 2026).
+        <strong>Locked Until 11 December ⏳✨</strong><br />
+        Starts at <strong>11:55 PM (Dec 10)</strong> &amp; unlocks at <strong>12:00 AM (Dec 11)</strong>.
       </div>
 
       <div class="hidden" id="unlocked-actions">
@@ -586,7 +586,6 @@
   var musicTimer = null;
   var isMusicPlaying = true;
 
-  // Faster note durations + higher gain for louder instrumental sound
   var hbNotes = [
     { f: 261.63, d: 0.22 }, { f: 261.63, d: 0.16 }, { f: 293.66, d: 0.38 },
     { f: 261.63, d: 0.38 }, { f: 349.23, d: 0.38 }, { f: 329.63, d: 0.65 },
@@ -607,7 +606,6 @@
     osc.type = "triangle";
     osc.frequency.setValueAtTime(freq, now);
 
-    // Higher volume envelope
     gain.gain.setValueAtTime(0.002, now);
     gain.gain.exponentialRampToValueAtTime(0.24, now + 0.025);
     gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
@@ -659,7 +657,6 @@
     setMusicState(!isMusicPlaying);
   });
 
-  // Start audio on first touch anywhere if music is enabled
   document.addEventListener("pointerdown", function() {
     if (isMusicPlaying) ensureMusicStarted();
   }, { once: true });
@@ -721,9 +718,9 @@
 
   applyPalette("rose");
 
-  // --- DEC 9, 2026: 2-MIN COUNTDOWN STARTS 08:53 AM, ENDS/UNLOCKS 08:55 AM ---
-  var unlockTime = new Date(2026, 11, 9, 8, 55, 0).getTime();
-  var countdownStartTime = new Date(2026, 11, 9, 8, 53, 0).getTime();
+  // --- DEC 10 NIGHT 11:55 PM COUNTDOWN -> DEC 11 MIDNIGHT 12:00 AM UNLOCK ---
+  var unlockTime = new Date(2026, 11, 11, 0, 0, 0).getTime();
+  var countdownStartTime = new Date(2026, 11, 10, 23, 55, 0).getTime();
   var isUnlocked = false;
   var didAutoPop = false;
 
@@ -740,10 +737,10 @@
 
   function unlockCelebration(popNow) {
     isUnlocked = true;
-    document.getElementById("top-badge").innerText = "✨ 8:55 AM — Surprise Unlocked! ✨";
+    document.getElementById("top-badge").innerText = "✨ 11 December — Sadia's Day ✨";
     document.getElementById("main-heading").innerText = "Happy Birthday, Sadia!";
-    document.getElementById("main-sub").innerText = "Time is up! Tap below to open your birthday surprise step by step.";
-    document.getElementById("cd-heading").innerText = "Unlocked at 8:55 AM! 🎉";
+    document.getElementById("main-sub").innerText = "It's 12:00 AM on December 11! Tap below to open your birthday surprise.";
+    document.getElementById("cd-heading").innerText = "12:00 AM Celebration Started! 🎉";
     document.getElementById("u-left").innerText = "Minutes";
     document.getElementById("u-right").innerText = "Seconds";
     document.getElementById("m-val").innerText = "00";
@@ -770,20 +767,23 @@
     document.getElementById("unlocked-actions").classList.add("hidden");
 
     if (now >= countdownStartTime) {
-      var totalSecs = Math.min(120, Math.max(0, Math.ceil((unlockTime - now) / 1000)));
+      var totalSecs = Math.min(300, Math.max(0, Math.ceil((unlockTime - now) / 1000)));
       var mins = Math.floor(totalSecs / 60);
       var secs = totalSecs % 60;
-      document.getElementById("cd-heading").innerText = "2-Minute Countdown (Ends 8:55 AM)";
+      document.getElementById("cd-heading").innerText = "Final Countdown to 11 December ✨";
       document.getElementById("u-left").innerText = "Minutes";
       document.getElementById("u-right").innerText = "Seconds";
       document.getElementById("m-val").innerText = String(mins).padStart(2, "0");
       document.getElementById("s-val").innerText = String(secs).padStart(2, "0");
     } else {
-      document.getElementById("cd-heading").innerText = "Starts at 8:53 AM • Unlocks 8:55 AM";
-      document.getElementById("u-left").innerText = "Minutes";
-      document.getElementById("u-right").innerText = "Seconds";
-      document.getElementById("m-val").innerText = "02";
-      document.getElementById("s-val").innerText = "00";
+      var diffToMidnight = unlockTime - now;
+      var hrs = Math.floor(diffToMidnight / (1000 * 60 * 60));
+      var minsBefore = Math.floor((diffToMidnight / (1000 * 60)) % 60);
+      document.getElementById("cd-heading").innerText = "Countdown Starts 11:55 PM (Dec 10)";
+      document.getElementById("u-left").innerText = "Hours";
+      document.getElementById("u-right").innerText = "Minutes";
+      document.getElementById("m-val").innerText = String(hrs).padStart(2, "0");
+      document.getElementById("s-val").innerText = String(minsBefore).padStart(2, "0");
     }
   }
 
@@ -854,7 +854,8 @@
           kiss.style.fontSize = (22 + Math.random() * 16) + "px";
           kiss.style.setProperty("--drift", ((Math.random() - 0.5) * 80) + "px");
           kiss.style.setProperty("--rot", ((Math.random() - 0.5) * 60) + "deg");
-          kiss.style.animationDuration = (2.1 + Math.random() * 1.5).toFixed(2) + "s";
+          var dur = (2.1 + Math.random() * 1.5).toFixed(2) + "s";
+          kiss.style.animationDuration = dur;
           layer.appendChild(kiss);
 
           setTimeout(function() { kiss.remove(); }, 4000);
