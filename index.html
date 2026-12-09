@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy Birthday Sadia — Dec 11 🎂💖</title>
+  <title>Happy Birthday Sadia — Dec 11 🎂🧸💖</title>
   <style>
     * {
       box-sizing: border-box;
@@ -27,6 +27,7 @@
       background: linear-gradient(135deg, var(--bg1), var(--bg2));
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       padding: 16px;
@@ -56,7 +57,75 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 20;
+      z-index: 25;
+    }
+
+    #kiss-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 30;
+    }
+
+    .kiss-drop {
+      position: fixed;
+      top: -40px;
+      font-size: 28px;
+      pointer-events: none;
+      animation: kissFall linear forwards;
+    }
+
+    @keyframes kissFall {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      12% { opacity: 1; }
+      100% {
+        transform: translateY(108vh) translateX(var(--drift, 24px)) rotate(var(--rot, 28deg)) scale(1.15);
+        opacity: 0.95;
+      }
+    }
+
+    .creator-bar {
+      width: 100%;
+      max-width: 410px;
+      background: #1b1623;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      z-index: 40;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .creator-title {
+      font-size: 11px;
+      font-weight: bold;
+      color: #ffd166;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .creator-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .c-btn {
+      background: #2d253b;
+      color: #f8f9fa;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .phone-card {
@@ -64,11 +133,11 @@
       max-width: 410px;
       background: var(--card);
       border-radius: 28px;
-      padding: 24px 20px;
+      padding: 22px 18px;
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.24);
       text-align: center;
       position: relative;
-      z-index: 5;
+      z-index: 10;
       border: 2px solid rgba(255, 255, 255, 0.85);
       animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -80,19 +149,28 @@
 
     .hidden { display: none !important; }
 
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
     .theme-bar {
       display: flex;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 6px;
       flex-wrap: wrap;
+      flex: 1;
     }
 
     .theme-pill {
       border: 1.5px solid rgba(0, 0, 0, 0.08);
       background: #ffffff;
       color: var(--text);
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 20px;
       font-size: 11px;
       font-weight: bold;
@@ -104,6 +182,18 @@
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
+    }
+
+    .music-btn {
+      border: 1.5px solid var(--secondary);
+      background: var(--soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .badge {
@@ -119,7 +209,7 @@
 
     h1 {
       color: var(--primary);
-      font-size: 28px;
+      font-size: 27px;
       margin-bottom: 6px;
       line-height: 1.2;
     }
@@ -137,16 +227,85 @@
       margin-bottom: 14px;
     }
 
-    .hero-cake {
-      font-size: 66px;
-      margin: 10px 0;
-      display: inline-block;
+    /* Animated Cake & Candles */
+    .cake-stage {
+      margin: 10px auto 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      width: 150px;
+    }
+
+    .candles-row {
+      display: flex;
+      gap: 14px;
+      margin-bottom: -4px;
+      z-index: 2;
+    }
+
+    .candle {
+      width: 10px;
+      height: 28px;
+      background: linear-gradient(180deg, #fff3b0, #ff85a1);
+      border-radius: 4px 4px 2px 2px;
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .flame {
+      width: 10px;
+      height: 15px;
+      background: radial-gradient(circle at 50% 65%, #fff9c4 15%, #ff9f1c 55%, #ff4d6d 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      transform-origin: bottom center;
+      animation: flameFlicker 0.35s infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: translateX(-50%) scale(0.95) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.1) rotate(3deg); }
+    }
+
+    .blown .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1) translateY(-8px);
+      animation: none;
+    }
+
+    .smoke {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .blown .smoke {
+      animation: smokeRise 1.3s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translateX(-50%) translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-22px) scale(1.4); }
+    }
+
+    .cake-emoji {
+      font-size: 62px;
+      line-height: 1;
       animation: gentleFloat 2.4s ease-in-out infinite;
     }
 
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-10px) scale(1.06); }
+      50% { transform: translateY(-8px) scale(1.05); }
     }
 
     .cd-label {
@@ -161,7 +320,7 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       max-width: 240px;
-      margin: 0 auto 16px;
+      margin: 0 auto 14px;
     }
 
     .cd-cell {
@@ -188,8 +347,8 @@
       background: #ffffff;
       border: 1.5px dashed var(--secondary);
       border-radius: 16px;
-      padding: 14px 12px;
-      margin-top: 8px;
+      padding: 13px 12px;
+      margin-top: 6px;
       color: var(--text);
       font-size: 13px;
       line-height: 1.5;
@@ -206,8 +365,57 @@
       100% { opacity: 1; transform: translateY(0); }
     }
 
+    /* Animated Teddy Gift Box */
+    .teddy-gift-card {
+      background: #ffffff;
+      border: 2px solid var(--soft);
+      border-radius: 22px;
+      padding: 16px 14px;
+      margin: 12px 0 14px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+    }
+
+    .teddy-btn {
+      font-size: 64px;
+      background: var(--soft);
+      border: 2px solid var(--secondary);
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: teddyBounce 1.8s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+
+    .teddy-btn.hugged {
+      animation: teddyHug 0.6s ease;
+      background: #fff0f6;
+    }
+
+    @keyframes teddyBounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+
+    @keyframes teddyHug {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22) rotate(8deg); }
+      100% { transform: scale(1.05); }
+    }
+
+    .teddy-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 20px;
+    }
+
     .balloons-wrap {
-      margin: 14px 0;
+      margin: 12px 0;
       display: flex;
       justify-content: center;
       gap: 10px;
@@ -215,7 +423,7 @@
     }
 
     .balloon-btn {
-      font-size: 46px;
+      font-size: 44px;
       background: transparent;
       border: none;
       padding: 4px;
@@ -237,24 +445,20 @@
     }
 
     .secret-phrase {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: bold;
       color: var(--primary);
-      min-height: 32px;
-      margin: 10px 0 14px;
+      min-height: 30px;
+      margin: 8px 0 12px;
     }
 
     .wish-box {
       background: #ffffff;
       border: 2px solid var(--soft);
       border-radius: 20px;
-      padding: 22px 16px;
-      margin: 14px 0 16px;
+      padding: 20px 16px;
+      margin: 12px 0 14px;
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      animation: fadeSlide 0.35s ease;
     }
 
     .wish-quote {
@@ -264,13 +468,47 @@
       font-style: italic;
     }
 
-    .letter-card {
+    /* Envelope & Kisses Finale */
+    .envelope-box {
       background: #ffffff;
       border: 2px solid var(--secondary);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px 16px;
+      margin: 12px 0 14px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.07);
+    }
+
+    .envelope-trigger {
+      font-size: 62px;
+      background: var(--soft);
+      border: 2px solid var(--secondary);
+      border-radius: 20px;
+      padding: 10px 22px;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.25s ease;
+      animation: gentleFloat 2.2s ease-in-out infinite;
+    }
+
+    .envelope-trigger.opened {
+      transform: scale(1.08);
+      animation: none;
+    }
+
+    .envelope-hint {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .letter-card {
+      background: #fff9fb;
+      border: 1.5px solid var(--soft);
+      border-radius: 16px;
+      padding: 15px 14px;
       text-align: left;
-      margin: 12px 0 16px;
+      margin-top: 12px;
       font-size: 14px;
       line-height: 1.65;
       color: #361b24;
@@ -280,7 +518,7 @@
       background: linear-gradient(135deg, var(--secondary), var(--primary));
       color: #ffffff;
       border: none;
-      padding: 13px 26px;
+      padding: 12px 24px;
       font-size: 15px;
       font-weight: bold;
       border-radius: 30px;
@@ -310,19 +548,48 @@
 </head>
 <body>
   <canvas id="confetti"></canvas>
+  <div id="kiss-layer"></div>
+
+  <!-- CREATOR PREVIEW BAR (?preview=1 or SHOW_CREATOR_BAR = true) -->
+  <div class="creator-bar hidden" id="creator-bar">
+    <div class="creator-title">
+      <span>🛠️ CREATOR PREVIEW</span>
+      <span>Step-by-Step Test</span>
+    </div>
+    <div class="creator-btns">
+      <button type="button" class="c-btn" id="pv-lock">🔒 Locked</button>
+      <button type="button" class="c-btn" id="pv-5min">⏱️ 5-Min</button>
+      <button type="button" class="c-btn" id="pv-unlock">🎂 12 AM Pop</button>
+      <button type="button" class="c-btn" id="pv-sc2">🧸 Teddy & Balloons</button>
+      <button type="button" class="c-btn" id="pv-sc3">💌 Wish</button>
+      <button type="button" class="c-btn" id="pv-sc4">✉️ Envelope 😘</button>
+    </div>
+  </div>
 
   <div class="phone-card">
-    <div class="theme-bar" id="theme-bar">
-      <button type="button" class="theme-pill active" data-theme="rose">🌸 Rose Pink</button>
-      <button type="button" class="theme-pill" data-theme="lavender">💜 Lavender</button>
-      <button type="button" class="theme-pill" data-theme="gold">✨ Golden</button>
-      <button type="button" class="theme-pill" data-theme="berry">🍓 Berry</button>
+    <div class="top-controls">
+      <div class="theme-bar" id="theme-bar">
+        <button type="button" class="theme-pill active" data-theme="rose">🌸 Rose</button>
+        <button type="button" class="theme-pill" data-theme="lavender">💜 Lavender</button>
+        <button type="button" class="theme-pill" data-theme="gold">✨ Gold</button>
+        <button type="button" class="theme-pill" data-theme="berry">🍓 Berry</button>
+      </div>
+      <button type="button" class="music-btn" id="btn-music">🎵 Music: Off</button>
     </div>
 
-    <!-- SCREEN 1: COUNTDOWN & LOCK -->
+    <!-- SCREEN 1: COUNTDOWN, CANDLES & 12 AM PARTY POP -->
     <div class="screen active" id="sc-1">
       <div class="badge" id="top-badge">🔒 Special Surprise for Sadia</div>
-      <div class="hero-cake" id="hero-icon">🎁</div>
+
+      <div class="cake-stage" id="cake-stage">
+        <div class="candles-row" id="candles-row">
+          <div class="candle"><span class="flame"></span><span class="smoke">💨</span></div>
+          <div class="candle"><span class="flame"></span><span class="smoke">💨</span></div>
+          <div class="candle"><span class="flame"></span><span class="smoke">💨</span></div>
+        </div>
+        <div class="cake-emoji" id="hero-icon">🎂</div>
+      </div>
+
       <h1 id="main-heading">Almost Time, Sadia!</h1>
       <p class="lead" id="main-sub">Your birthday surprise unlocks at 12:00 AM on December 11. The final 5-minute countdown starts at 11:55 PM on December 10!</p>
 
@@ -334,21 +601,26 @@
 
       <div class="lock-notice" id="lock-box">
         <strong>Locked Until 11 December ⏳✨</strong><br />
-        The 5-minute live countdown starts automatically at <strong>11:55 PM on Dec 10</strong>, and the surprise opens at <strong>12:00 AM on Dec 11</strong>.
+        The 5-minute live countdown starts at <strong>11:55 PM on Dec 10</strong>, and the 12:00 AM party pop unlocks at <strong>12:00 AM on Dec 11</strong>.
       </div>
 
       <div class="hidden" id="unlocked-actions">
         <button type="button" class="btn-primary" id="btn-open-surprise">Open Birthday Surprise 🎈</button>
-        <button type="button" class="btn-outline" id="btn-celebrate">Celebrate 🎉</button>
+        <button type="button" class="btn-outline" id="btn-celebrate">Party Pop 🎉</button>
       </div>
     </div>
 
-    <!-- SCREEN 2: BALLOON POP -->
+    <!-- SCREEN 2: TEDDY GIFT & BALLOON POP (TOUCH STEP BY STEP) -->
     <div class="screen" id="sc-2">
-      <div class="badge">🎈 Interactive Surprise</div>
-      <h2>Tap All 4 Balloons, Sadia!</h2>
-      <p class="lead">Tap each balloon to reveal your special birthday words.</p>
+      <div class="badge">🎁 Teddy Gift & Balloons</div>
+      <h2>A Cute Teddy & Balloons For You!</h2>
 
+      <div class="teddy-gift-card">
+        <button type="button" class="teddy-btn" id="btn-teddy" aria-label="Teddy Bear Gift">🧸</button>
+        <div class="teddy-msg" id="teddy-msg">Tap the teddy bear to give it a birthday hug!</div>
+      </div>
+
+      <p class="lead" style="margin-bottom:6px;">Tap each balloon one by one:</p>
       <div class="balloons-wrap" id="balloons-wrap">
         <button type="button" class="balloon-btn" data-word="You">🎈</button>
         <button type="button" class="balloon-btn" data-word="Are">🎈</button>
@@ -358,11 +630,11 @@
 
       <div class="secret-phrase" id="phrase-out"></div>
 
-      <button type="button" class="btn-primary" id="btn-to-wishes">Sweet Wishes 💌</button>
+      <button type="button" class="btn-primary" id="btn-to-wishes">Next: Sweet Wish 💌</button>
       <button type="button" class="btn-outline" id="btn-back-1">Back</button>
     </div>
 
-    <!-- SCREEN 3: SINGLE SWEET WISH -->
+    <!-- SCREEN 3: SWEET WISH (TOUCH STEP BY STEP) -->
     <div class="screen" id="sc-3">
       <div class="badge">💐 Birthday Wish</div>
       <h2>Sweet Wishes For Sadia</h2>
@@ -371,26 +643,108 @@
         <p class="wish-quote">"Happy Birthday, Sadia! May your day be filled with warmth, genuine smiles, peace of mind, and every happiness your heart quietly wishes for."</p>
       </div>
 
-      <button type="button" class="btn-primary" id="btn-to-final">Final Note 💖</button>
+      <button type="button" class="btn-primary" id="btn-to-final">Next: Birthday Envelope ✉️</button>
+      <button type="button" class="btn-outline" id="btn-back-2">Back</button>
     </div>
 
-    <!-- SCREEN 4: FINAL BIRTHDAY LETTER -->
+    <!-- SCREEN 4: ENVELOPE & KISSES SHOWER (TOUCH STEP BY STEP) -->
     <div class="screen" id="sc-4">
-      <div class="badge">🥳 Birthday Finale</div>
-      <div class="hero-cake">🥳💖</div>
+      <div class="badge">💌 Final Envelope</div>
       <h1>Cheers to You, Sadia!</h1>
 
-      <div class="letter-card">
-        <p><strong>Happy Birthday, Sadia!</strong></p>
-        <p style="margin-top:8px;">May this new chapter bring you peaceful mornings, bright opportunities, unbreakable smiles, and moments that stay in your heart forever. Keep shining just the way you are—your kindness and grace make the world a brighter place.</p>
-        <p style="margin-top:10px; font-weight:bold; color:var(--primary);">Wishing you a truly magical birthday and an extraordinary year ahead! ✨🎂</p>
+      <div class="envelope-box">
+        <button type="button" class="envelope-trigger" id="btn-envelope" aria-label="Open Envelope">✉️</button>
+        <div class="envelope-hint" id="envelope-hint">Tap the envelope to open your birthday note & 😘 shower!</div>
+
+        <div class="letter-card hidden" id="envelope-letter">
+          <p><strong>Happy Birthday, Sadia!</strong></p>
+          <p style="margin-top:8px;">May this new chapter bring you peaceful mornings, bright opportunities, unbreakable smiles, and moments that stay in your heart forever. Keep shining just the way you are—your kindness and grace make the world a brighter place.</p>
+          <p style="margin-top:10px; font-weight:bold; color:var(--primary);">Wishing you a truly magical birthday and an extraordinary year ahead! ✨🎂😘</p>
+        </div>
       </div>
 
-      <button type="button" class="btn-primary" id="btn-replay">Replay From Start 🔄</button>
+      <button type="button" class="btn-outline" id="btn-more-kisses">More 😘 Kisses</button>
+      <button type="button" class="btn-primary" id="btn-replay">Start Again 🔄</button>
     </div>
   </div>
 
 <script>
+  // Set to true while previewing if you don't want ?preview=1 in the URL
+  var SHOW_CREATOR_BAR = false;
+
+  // --- ONLY INSTRUMENTAL HAPPY BIRTHDAY MELODY (Web Audio API) ---
+  var audioCtx = null;
+  var musicTimer = null;
+  var isMusicPlaying = false;
+
+  // Notes in Hz for "Happy Birthday to You" (instrumental bell/piano tone)
+  var hbNotes = [
+    { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 },
+    { f: 261.63, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 1.0 },
+    { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 },
+    { f: 261.63, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.0 },
+    { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 523.25, d: 0.6 },
+    { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 0.6 },
+    { f: 293.66, d: 0.9 }, { f: 466.16, d: 0.35 }, { f: 466.16, d: 0.25 },
+    { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 392.00, d: 0.6 },
+    { f: 349.23, d: 1.2 }
+  ];
+
+  function playNote(freq, duration) {
+    if (!audioCtx || !isMusicPlaying) return;
+    var now = audioCtx.currentTime;
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.09, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function runMelodyLoop(idx) {
+    if (!isMusicPlaying) return;
+    var note = hbNotes[idx % hbNotes.length];
+    playNote(note.f, note.d);
+    musicTimer = setTimeout(function() {
+      runMelodyLoop(idx + 1);
+    }, note.d * 1000);
+  }
+
+  function toggleInstrumentalMusic(forceState) {
+    var btn = document.getElementById("btn-music");
+    var nextState = typeof forceState === "boolean" ? forceState : !isMusicPlaying;
+
+    if (nextState) {
+      if (!audioCtx) {
+        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      clearTimeout(musicTimer);
+      isMusicPlaying = true;
+      btn.innerText = "🎵 Music: On";
+      runMelodyLoop(0);
+    } else {
+      isMusicPlaying = false;
+      clearTimeout(musicTimer);
+      btn.innerText = "🎵 Music: Off";
+    }
+  }
+
+  document.getElementById("btn-music").addEventListener("click", function() {
+    toggleInstrumentalMusic();
+  });
+
+  // --- THEMES ---
   var palettes = {
     rose: {
       bg1: "#ff9a9e", bg2: "#fad0c4", card: "#fff7fa",
@@ -447,86 +801,151 @@
 
   applyPalette("rose");
 
-  // Dec 11, 2026 00:00:00 local time (5-min countdown starts automatically at Dec 10, 2026 23:55:00)
+  // --- COUNTDOWN, CANDLES & 12:00 AM PARTY POP ---
   var targetMidnight = new Date(2026, 11, 11, 0, 0, 0).getTime();
   var fiveMinStart = targetMidnight - (5 * 60 * 1000);
-  var isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
+  var urlParams = new URLSearchParams(window.location.search);
+  var isPreview = urlParams.get("preview") === "1";
+  var creatorMode = SHOW_CREATOR_BAR || isPreview || urlParams.get("creator") === "1";
+  var manualMode = null;
   var isUnlocked = false;
+  var hasCelebrated12AM = false;
 
-  function unlockCelebration(celebrateNow) {
-    if (isUnlocked) return;
+  if (creatorMode) {
+    document.getElementById("creator-bar").classList.remove("hidden");
+  }
+
+  function setCandlesLit(lit) {
+    var row = document.getElementById("candles-row");
+    if (lit) {
+      row.classList.remove("blown");
+    } else {
+      row.classList.add("blown");
+    }
+  }
+
+  function triggerPartyPop() {
+    setCandlesLit(false);
+    burstConfetti(140);
+  }
+
+  function showLockedView(hrs, minsBefore) {
+    isUnlocked = false;
+    setCandlesLit(true);
+    document.getElementById("top-badge").innerText = "🔒 Special Surprise for Sadia";
+    document.getElementById("main-heading").innerText = "Almost Time, Sadia!";
+    document.getElementById("main-sub").innerText = "Your birthday surprise unlocks at 12:00 AM on December 11. The final 5-minute countdown starts at 11:55 PM on December 10!";
+    document.getElementById("cd-heading").innerText = "Unlocks at 12:00 AM (5-Min Timer at 11:55 PM)";
+    document.getElementById("u-left").innerText = "Hours";
+    document.getElementById("u-right").innerText = "Minutes";
+    document.getElementById("m-val").innerText = String(hrs).padStart(2, "0");
+    document.getElementById("s-val").innerText = String(minsBefore).padStart(2, "0");
+    document.getElementById("lock-box").classList.remove("hidden");
+    document.getElementById("unlocked-actions").classList.add("hidden");
+  }
+
+  function showFiveMinView(mins, secs) {
+    isUnlocked = false;
+    setCandlesLit(true);
+    document.getElementById("top-badge").innerText = "⏳ Final Countdown for Sadia";
+    document.getElementById("main-heading").innerText = "Almost There, Sadia!";
+    document.getElementById("main-sub").innerText = "Just a few moments left until 12:00 AM on December 11!";
+    document.getElementById("cd-heading").innerText = "5-Minute Countdown to 11 December ✨";
+    document.getElementById("u-left").innerText = "Minutes";
+    document.getElementById("u-right").innerText = "Seconds";
+    document.getElementById("m-val").innerText = String(mins).padStart(2, "0");
+    document.getElementById("s-val").innerText = String(secs).padStart(2, "0");
+    document.getElementById("lock-box").classList.remove("hidden");
+    document.getElementById("unlocked-actions").classList.add("hidden");
+  }
+
+  function unlockCelebration(popNow) {
     isUnlocked = true;
     document.getElementById("top-badge").innerText = "✨ 11 December — Sadia's Day ✨";
-    document.getElementById("hero-icon").innerText = "🎂";
     document.getElementById("main-heading").innerText = "Happy Birthday, Sadia!";
-    document.getElementById("main-sub").innerText = "It's 12:00 AM on December 11! Tap below to open your animated birthday surprise.";
-    document.getElementById("cd-heading").innerText = "11 December Has Arrived! 🎉";
+    document.getElementById("main-sub").innerText = "It's 12:00 AM on December 11! Tap below to open your birthday surprise step by step.";
+    document.getElementById("cd-heading").innerText = "12:00 AM Celebration Started! 🎉";
     document.getElementById("u-left").innerText = "Minutes";
     document.getElementById("u-right").innerText = "Seconds";
     document.getElementById("m-val").innerText = "00";
     document.getElementById("s-val").innerText = "00";
     document.getElementById("lock-box").classList.add("hidden");
     document.getElementById("unlocked-actions").classList.remove("hidden");
-    if (celebrateNow) burstConfetti(110);
+
+    if (popNow && !hasCelebrated12AM) {
+      hasCelebrated12AM = true;
+      triggerPartyPop();
+    }
   }
 
   function tickCountdown() {
+    if (manualMode === "lock") {
+      showLockedView(39, 20);
+      return;
+    }
+    if (manualMode === "5min") {
+      showFiveMinView(4, 59);
+      return;
+    }
+    if (manualMode === "unlock" || isPreview) {
+      unlockCelebration(false);
+      return;
+    }
+
     var now = Date.now();
-    if (now >= targetMidnight || isPreview) {
+    if (now >= targetMidnight) {
       unlockCelebration(true);
       return;
     }
 
     var diffToMidnight = targetMidnight - now;
-
     if (now >= fiveMinStart) {
-      var totalSecs = Math.ceil(diffToMidnight / 1000);
-      if (totalSecs > 300) totalSecs = 300;
-      var mins = Math.floor(totalSecs / 60);
-      var secs = totalSecs % 60;
-      document.getElementById("cd-heading").innerText = "5-Minute Countdown to 11 December ✨";
-      document.getElementById("u-left").innerText = "Minutes";
-      document.getElementById("u-right").innerText = "Seconds";
-      document.getElementById("m-val").innerText = String(mins).padStart(2, "0");
-      document.getElementById("s-val").innerText = String(secs).padStart(2, "0");
+      var totalSecs = Math.min(300, Math.ceil(diffToMidnight / 1000));
+      showFiveMinView(Math.floor(totalSecs / 60), totalSecs % 60);
     } else {
       var hrs = Math.floor(diffToMidnight / (1000 * 60 * 60));
       var minsBefore = Math.floor((diffToMidnight / (1000 * 60)) % 60);
-      document.getElementById("cd-heading").innerText = "Unlocks at 12:00 AM (5-Min Timer at 11:55 PM)";
-      document.getElementById("u-left").innerText = "Hours";
-      document.getElementById("u-right").innerText = "Minutes";
-      document.getElementById("m-val").innerText = String(hrs).padStart(2, "0");
-      document.getElementById("s-val").innerText = String(minsBefore).padStart(2, "0");
+      showLockedView(hrs, minsBefore);
     }
   }
 
   tickCountdown();
   setInterval(tickCountdown, 250);
 
-  function openScreen(id) {
-    if (!isUnlocked && id !== "sc-1") return;
+  // --- STEP-BY-STEP NAVIGATION ---
+  function openScreen(id, allowPreview) {
+    if (!isUnlocked && !allowPreview && id !== "sc-1") return;
     document.querySelectorAll(".screen").forEach(function(sc) { sc.classList.remove("active"); });
     var target = document.getElementById(id);
     if (target) target.classList.add("active");
-    if (id === "sc-4") burstConfetti(110);
   }
 
   document.getElementById("btn-open-surprise").addEventListener("click", function() {
+    if (!isMusicPlaying) toggleInstrumentalMusic(true);
     openScreen("sc-2");
   });
+
   document.getElementById("btn-celebrate").addEventListener("click", function() {
-    burstConfetti(90);
-  });
-  document.getElementById("btn-to-wishes").addEventListener("click", function() {
-    openScreen("sc-3");
-  });
-  document.getElementById("btn-back-1").addEventListener("click", function() {
-    openScreen("sc-1");
-  });
-  document.getElementById("btn-to-final").addEventListener("click", function() {
-    openScreen("sc-4");
+    if (!isMusicPlaying) toggleInstrumentalMusic(true);
+    triggerPartyPop();
   });
 
+  // Teddy Bear Interaction
+  var teddyHugs = 0;
+  document.getElementById("btn-teddy").addEventListener("click", function() {
+    teddyHugs += 1;
+    var btn = this;
+    btn.classList.remove("hugged");
+    void btn.offsetWidth;
+    btn.classList.add("hugged");
+    document.getElementById("teddy-msg").innerText =
+      teddyHugs === 1
+        ? "🧸 Teddy says: Big birthday hug for Sadia! 💖"
+        : "🧸 Teddy got " + teddyHugs + " hugs! Sending extra love to Sadia ✨";
+    burstConfetti(25);
+  });
+
+  // Balloons Step-by-Step Tap
   var poppedWords = [];
   var phraseEl = document.getElementById("phrase-out");
 
@@ -539,19 +958,105 @@
         poppedWords.push(word);
         phraseEl.textContent = poppedWords.join(" ");
       }
-      burstConfetti(25);
+      burstConfetti(24);
     });
+  });
+
+  document.getElementById("btn-to-wishes").addEventListener("click", function() {
+    openScreen("sc-3");
+  });
+  document.getElementById("btn-back-1").addEventListener("click", function() {
+    openScreen("sc-1");
+  });
+  document.getElementById("btn-to-final").addEventListener("click", function() {
+    openScreen("sc-4");
+  });
+  document.getElementById("btn-back-2").addEventListener("click", function() {
+    openScreen("sc-2");
+  });
+
+  // Envelope & Kisses Shower
+  function showerKisses(totalCount) {
+    var layer = document.getElementById("kiss-layer");
+    for (var i = 0; i < totalCount; i++) {
+      (function(index) {
+        setTimeout(function() {
+          var kiss = document.createElement("div");
+          kiss.className = "kiss-drop";
+          kiss.innerText = "😘";
+          kiss.style.left = (Math.random() * 92 + 2) + "%";
+          kiss.style.fontSize = (22 + Math.random() * 18) + "px";
+          kiss.style.setProperty("--drift", ((Math.random() - 0.5) * 90) + "px");
+          kiss.style.setProperty("--rot", ((Math.random() - 0.5) * 70) + "deg");
+          var dur = (2.4 + Math.random() * 1.8).toFixed(2) + "s";
+          kiss.style.animationDuration = dur;
+          layer.appendChild(kiss);
+
+          setTimeout(function() {
+            kiss.remove();
+          }, 4500);
+        }, index * 55);
+      })(i);
+    }
+  }
+
+  document.getElementById("btn-envelope").addEventListener("click", function() {
+    this.innerText = "💌";
+    this.classList.add("opened");
+    document.getElementById("envelope-letter").classList.remove("hidden");
+    document.getElementById("envelope-hint").innerText = "Envelope opened with lots of 😘 kisses!";
+    showerKisses(45);
+    burstConfetti(80);
+  });
+
+  document.getElementById("btn-more-kisses").addEventListener("click", function() {
+    showerKisses(35);
   });
 
   document.getElementById("btn-replay").addEventListener("click", function() {
     poppedWords = [];
     phraseEl.textContent = "";
+    teddyHugs = 0;
+    document.getElementById("teddy-msg").innerText = "Tap the teddy bear to give it a birthday hug!";
     document.querySelectorAll(".balloon-btn").forEach(function(b) {
       b.classList.remove("popped");
     });
+    document.getElementById("btn-envelope").innerText = "✉️";
+    document.getElementById("btn-envelope").classList.remove("opened");
+    document.getElementById("envelope-letter").classList.add("hidden");
+    document.getElementById("envelope-hint").innerText = "Tap the envelope to open your birthday note & 😘 shower!";
+    setCandlesLit(true);
     openScreen("sc-1");
   });
 
+  // Creator Preview Bar Actions
+  document.getElementById("pv-lock").addEventListener("click", function() {
+    manualMode = "lock";
+    openScreen("sc-1", true);
+    tickCountdown();
+  });
+  document.getElementById("pv-5min").addEventListener("click", function() {
+    manualMode = "5min";
+    openScreen("sc-1", true);
+    tickCountdown();
+  });
+  document.getElementById("pv-unlock").addEventListener("click", function() {
+    manualMode = "unlock";
+    hasCelebrated12AM = false;
+    openScreen("sc-1", true);
+    unlockCelebration(true);
+  });
+  document.getElementById("pv-sc2").addEventListener("click", function() {
+    openScreen("sc-2", true);
+  });
+  document.getElementById("pv-sc3").addEventListener("click", function() {
+    openScreen("sc-3", true);
+  });
+  document.getElementById("pv-sc4").addEventListener("click", function() {
+    openScreen("sc-4", true);
+  });
+
+  // --- CONFETTI CANVAS ---
   var canvas = document.getElementById("confetti");
   var ctx = canvas.getContext("2d");
   var bits = [];
@@ -568,9 +1073,9 @@
     for (var i = 0; i < count; i++) {
       bits.push({
         x: canvas.width / 2,
-        y: canvas.height / 2.4,
-        vx: (Math.random() - 0.5) * 12,
-        vy: (Math.random() - 0.75) * 13,
+        y: canvas.height / 2.5,
+        vx: (Math.random() - 0.5) * 13,
+        vy: (Math.random() - 0.8) * 14,
         w: Math.random() * 7 + 4,
         h: Math.random() * 6 + 3,
         color: colors[Math.floor(Math.random() * colors.length)],
