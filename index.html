@@ -181,12 +181,12 @@
       color: #5c3a46;
       font-size: 15px;
       line-height: 1.55;
-      margin: 0 auto 16px;
+      margin: 0 auto 18px;
       max-width: 540px;
     }
 
     .cake-stage {
-      margin: 8px auto 12px;
+      margin: 10px auto 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -252,7 +252,7 @@
     }
 
     .cake-emoji {
-      font-size: 72px;
+      font-size: 74px;
       line-height: 1;
       animation: gentleFloat 2.3s ease-in-out infinite;
     }
@@ -260,53 +260,6 @@
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0) scale(1); }
       50% { transform: translateY(-8px) scale(1.05); }
-    }
-
-    .cd-label {
-      font-size: 13px;
-      font-weight: bold;
-      color: var(--primary);
-      margin-bottom: 10px;
-    }
-
-    .cd-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      max-width: 320px;
-      margin: 0 auto 14px;
-    }
-
-    .cd-cell {
-      background: #ffffff;
-      border: 2px solid var(--soft);
-      border-radius: 18px;
-      padding: 14px 10px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
-    }
-
-    .cd-val {
-      font-size: 34px;
-      font-weight: bold;
-      color: var(--primary);
-    }
-
-    .cd-unit {
-      font-size: 13px;
-      color: #6d4c58;
-      margin-top: 2px;
-    }
-
-    .lock-notice {
-      background: #ffffff;
-      border: 1.5px dashed var(--secondary);
-      border-radius: 16px;
-      padding: 12px 16px;
-      color: var(--text);
-      font-size: 13px;
-      line-height: 1.5;
-      max-width: 500px;
-      margin: 0 auto;
     }
 
     .screen { display: none; }
@@ -508,9 +461,9 @@
       <button type="button" class="music-btn" id="btn-music">🎵 Music: On</button>
     </div>
 
-    <!-- SCREEN 1: PREVIEW UNLOCK AT 4:00 PM ON DEC 9, 2026 -->
+    <!-- SCREEN 1: ALWAYS OPEN WELCOME & CAKE -->
     <div class="screen active" id="sc-1">
-      <div class="badge" id="top-badge">🔒 Special Surprise for Sadia</div>
+      <div class="badge">✨ Special Day — Sadia's Birthday ✨</div>
 
       <div class="cake-stage" id="cake-stage">
         <div class="candles-row" id="candles-row">
@@ -521,27 +474,16 @@
         <div class="cake-emoji" id="hero-icon">🎂</div>
       </div>
 
-      <h1 id="main-heading">Almost Time, Sadia!</h1>
-      <p class="lead" id="main-sub">Preview countdown is set to unlock at 4:00 PM today (Dec 9, 2026).</p>
+      <h1>Happy Birthday, Sadia!</h1>
+      <p class="lead">Wishing you a day filled with smiles, warmth, and lovely surprises. Tap below to open your birthday surprise!</p>
 
-      <div class="cd-label" id="cd-heading">Time Left Until 4:00 PM (Dec 9)</div>
-      <div class="cd-grid-2">
-        <div class="cd-cell"><div class="cd-val" id="m-val">00</div><div class="cd-unit" id="u-left">Minutes</div></div>
-        <div class="cd-cell"><div class="cd-val" id="s-val">00</div><div class="cd-unit" id="u-right">Seconds</div></div>
-      </div>
-
-      <div class="lock-notice" id="lock-box">
-        <strong>Preview Lock Active ⏳✨</strong><br />
-        Unlocks automatically at <strong>4:00 PM</strong> today (Dec 9, 2026).
-      </div>
-
-      <div class="hidden" id="unlocked-actions">
+      <div>
         <button type="button" class="btn-primary" id="btn-open-surprise">Open Surprise 🎈</button>
-        <button type="button" class="btn-outline" id="btn-celebrate">Party Pop 🎉</button>
+        <button type="button" class="btn-outline" id="btn-celebrate">Blow Candles &amp; Pop 🎉</button>
       </div>
     </div>
 
-    <!-- SCREEN 2: TEDDY GIFT & BALLOONS -->
+    <!-- SCREEN 2: TEDDY GIFT & ORDERED BALLOONS -->
     <div class="screen" id="sc-2">
       <div class="badge">🎁 Teddy &amp; Balloons</div>
       <h2>Cute Teddy For Sadia!</h2>
@@ -552,10 +494,10 @@
       </div>
 
       <div class="balloons-wrap" id="balloons-wrap">
-        <button type="button" class="balloon-btn" data-word="You">🎈</button>
-        <button type="button" class="balloon-btn" data-word="Are">🎈</button>
-        <button type="button" class="balloon-btn" data-word="So">🎈</button>
-        <button type="button" class="balloon-btn" data-word="Special! 💖">🎈</button>
+        <button type="button" class="balloon-btn" data-index="0" data-word="You">🎈</button>
+        <button type="button" class="balloon-btn" data-index="1" data-word="Are">🎈</button>
+        <button type="button" class="balloon-btn" data-index="2" data-word="So">🎈</button>
+        <button type="button" class="balloon-btn" data-index="3" data-word="Special! 💖">🎈</button>
       </div>
 
       <div class="secret-phrase" id="phrase-out"></div>
@@ -599,7 +541,7 @@
   </div>
 
 <script>
-  // --- FASTER, HIGHER-VOLUME INSTRUMENTAL HAPPY BIRTHDAY TUNE ---
+  // --- INSTRUMENTAL HAPPY BIRTHDAY TUNE ---
   var audioCtx = null;
   var musicTimer = null;
   var isMusicPlaying = true;
@@ -736,15 +678,7 @@
 
   applyPalette("rose");
 
-  // --- PREVIEW UNLOCK AT 4:00 PM ON DEC 9, 2026 ---
-  // To re-lock for Dec 10 night -> Dec 11 midnight:
-  // var unlockTime = new Date(2026, 11, 11, 0, 0, 0).getTime();
-  // var countdownStartTime = new Date(2026, 11, 10, 23, 55, 0).getTime();
-  var unlockTime = new Date(2026, 11, 9, 16, 0, 0).getTime();
-  var countdownStartTime = new Date(2026, 11, 9, 15, 0, 0).getTime();
-  var isUnlocked = false;
-  var didAutoPop = false;
-
+  // --- CANDLES & PARTY POP ---
   function setCandlesLit(lit) {
     var row = document.getElementById("candles-row");
     if (lit) row.classList.remove("blown");
@@ -756,63 +690,7 @@
     burstConfetti(150);
   }
 
-  function unlockCelebration(popNow) {
-    isUnlocked = true;
-    document.getElementById("top-badge").innerText = "✨ Unlocked at 4:00 PM — Preview Ready ✨";
-    document.getElementById("main-heading").innerText = "Happy Birthday, Sadia!";
-    document.getElementById("main-sub").innerText = "4:00 PM unlock active! Tap below to preview each step.";
-    document.getElementById("cd-heading").innerText = "Unlocked at 4:00 PM! 🎉";
-    document.getElementById("u-left").innerText = "Minutes";
-    document.getElementById("u-right").innerText = "Seconds";
-    document.getElementById("m-val").innerText = "00";
-    document.getElementById("s-val").innerText = "00";
-    document.getElementById("lock-box").classList.add("hidden");
-    document.getElementById("unlocked-actions").classList.remove("hidden");
-
-    if (popNow && !didAutoPop) {
-      didAutoPop = true;
-      triggerPartyPop();
-    }
-  }
-
-  function tickCountdown() {
-    var now = Date.now();
-    if (now >= unlockTime) {
-      unlockCelebration(true);
-      return;
-    }
-
-    isUnlocked = false;
-    setCandlesLit(true);
-    document.getElementById("lock-box").classList.remove("hidden");
-    document.getElementById("unlocked-actions").classList.add("hidden");
-
-    var diff = Math.max(0, unlockTime - now);
-    if (diff <= 3600000 && now >= countdownStartTime) {
-      var totalSecs = Math.ceil(diff / 1000);
-      var mins = Math.floor(totalSecs / 60);
-      var secs = totalSecs % 60;
-      document.getElementById("cd-heading").innerText = "Countdown to 4:00 PM (Dec 9)";
-      document.getElementById("u-left").innerText = "Minutes";
-      document.getElementById("u-right").innerText = "Seconds";
-      document.getElementById("m-val").innerText = String(mins).padStart(2, "0");
-      document.getElementById("s-val").innerText = String(secs).padStart(2, "0");
-    } else {
-      var hrs = Math.floor(diff / (1000 * 60 * 60));
-      var minsLeft = Math.floor((diff / (1000 * 60)) % 60);
-      document.getElementById("cd-heading").innerText = "Unlocks at 4:00 PM Today";
-      document.getElementById("u-left").innerText = "Hours";
-      document.getElementById("u-right").innerText = "Minutes";
-      document.getElementById("m-val").innerText = String(hrs).padStart(2, "0");
-      document.getElementById("s-val").innerText = String(minsLeft).padStart(2, "0");
-    }
-  }
-
-  tickCountdown();
-  setInterval(tickCountdown, 250);
-
   function openScreen(id) {
-    if (!isUnlocked && id !== "sc-1") return;
     document.querySelectorAll(".screen").forEach(function(sc) { sc.classList.remove("active"); });
     var target = document.getElementById(id);
     if (target) target.classList.add("active");
@@ -842,18 +720,32 @@
     burstConfetti(25);
   });
 
-  var poppedWords = [];
+  // --- ORDERED BALLOON PHRASE ---
+  var balloonButtons = Array.from(document.querySelectorAll(".balloon-btn"));
+  var orderedWords = balloonButtons.map(function(btn) {
+    return btn.getAttribute("data-word") || "";
+  });
+  var revealedSlots = orderedWords.map(function() { return false; });
   var phraseEl = document.getElementById("phrase-out");
 
-  document.querySelectorAll(".balloon-btn").forEach(function(btn) {
+  function renderOrderedPhrase() {
+    var activeWords = [];
+    for (var i = 0; i < orderedWords.length; i++) {
+      if (revealedSlots[i] && orderedWords[i]) {
+        activeWords.push(orderedWords[i]);
+      }
+    }
+    phraseEl.textContent = activeWords.join(" ");
+  }
+
+  balloonButtons.forEach(function(btn, idx) {
     btn.addEventListener("click", function() {
       if (btn.classList.contains("popped")) return;
       btn.classList.add("popped");
-      var word = btn.getAttribute("data-word") || "";
-      if (word) {
-        poppedWords.push(word);
-        phraseEl.textContent = poppedWords.join(" ");
-      }
+      var slotIndex = parseInt(btn.getAttribute("data-index"), 10);
+      if (isNaN(slotIndex)) slotIndex = idx;
+      revealedSlots[slotIndex] = true;
+      renderOrderedPhrase();
       burstConfetti(22);
     });
   });
@@ -898,11 +790,11 @@
   });
 
   document.getElementById("btn-replay").addEventListener("click", function() {
-    poppedWords = [];
+    revealedSlots = orderedWords.map(function() { return false; });
     phraseEl.textContent = "";
     teddyHugs = 0;
     document.getElementById("teddy-msg").innerText = "Tap the teddy bear for a birthday hug!";
-    document.querySelectorAll(".balloon-btn").forEach(function(b) { b.classList.remove("popped"); });
+    balloonButtons.forEach(function(b) { b.classList.remove("popped"); });
     document.getElementById("btn-envelope").innerText = "✉️";
     document.getElementById("envelope-letter").classList.add("hidden");
     document.getElementById("envelope-hint").innerText = "Tap the envelope to open your note & 😘 shower!";
